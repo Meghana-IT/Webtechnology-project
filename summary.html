@@ -1,0 +1,57 @@
+
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Summary</title>
+    <link rel="stylesheet" href="styles.css">
+</head>
+<body class="page3">
+    <div class="container">
+        <h2>Selected Services</h2>
+        <div id="serviceList"></div>
+        <h3 id="totalCost"></h3>
+        <button onclick="addMore()">Add More</button>
+        <button onclick="confirmBooking()">Submit</button>
+    </div>
+    <script>
+        const selectedServices = JSON.parse(localStorage.getItem('selectedServices')) || [];
+        const serviceList = document.getElementById('serviceList');
+        const totalCost = document.getElementById('totalCost');
+
+        let total = 0;
+        const serviceNames = {
+            '15': 'Eyebrows',
+            '25': 'Haircut',
+            '50': 'Makeup',
+            '30': 'Manicure',
+            '30': 'Pedicure',
+            '20': 'Face Pack',
+            '100': 'Tattoos',
+            '40': 'Hairstyles',
+            '25': 'Mehandi Designs'
+        };
+
+        selectedServices.forEach(cost => {
+            const serviceItem = document.createElement('div');
+            const serviceName = serviceNames[cost];
+            serviceItem.innerText = `${serviceName}: $${cost}`;
+            serviceList.appendChild(serviceItem);
+            total += parseFloat(cost);
+        });
+
+        totalCost.innerText = `Total: $${total.toFixed(2)}`;
+
+        function addMore() {
+            location.href = 'services.html';
+        }
+
+        function confirmBooking() {
+            localStorage.setItem('totalCost', total);
+            location.href = 'customer.html';
+        }
+    </script>
+</body>
+</html>

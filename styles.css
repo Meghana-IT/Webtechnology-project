@@ -1,0 +1,155 @@
+
+body {
+    font-family: 'Verdana', sans-serif;
+    margin: 0;
+    padding: 0;
+    background: linear-gradient(135deg, #f0e4d7, #e2cfc5, #f3c0c6);
+    background-size: 500% 500%;
+    animation: gradientAnimation 15s ease infinite;
+    color: black;
+}
+
+@keyframes gradientAnimation {
+    0% { background-position: 0% 50%; }
+    25% { background-position: 100% 50%; }
+    50% { background-position: 0% 50%; }
+    75% { background-position: 100% 50%; }
+    100% { background-position: 0% 50%; }
+}
+
+.container {
+    max-width: 800px;
+    padding: 30px;
+    background-color: rgba(230, 230, 250, 0.9);
+    border-radius: 15px;
+    box-shadow: 0 10px 40px rgba(0, 0, 0, 0.3);
+    margin: 30px auto;
+    animation: fadeIn 0.6s ease forwards;
+}
+
+@keyframes fadeIn {
+    from { opacity: 0; }
+    to { opacity: 1; }
+}
+
+h1 {
+    color: #d85d00;
+    text-align: center;
+    margin-bottom: 25px;
+    font-family: 'Georgia', serif; /* Change to a more elegant font */
+    font-size: 4em; /* Increased font size for the title */
+    text-transform: uppercase; /* Makes the text uppercase */
+    letter-spacing: 2px; /* Adds spacing between letters */
+}
+
+label {
+    display: block;
+    margin: 20px 0 10px;
+    font-weight: bold;
+    color: #d85d00;
+    font-size: 1.1em;
+}
+
+input[type="text"],
+input[type="tel"],
+input[type="date"],
+textarea {
+    width: 100%;
+    padding: 12px;
+    margin: 5px 0;
+    border-radius: 5px;
+    border: 1px solid #d85d00;
+    background-color: rgba(240, 240, 240, 0.9);
+    color: #4a4a4a;
+    font-size: 1em;
+    transition: border-color 0.3s;
+}
+
+input[type="text"]:focus,
+input[type="tel"]:focus,
+input[type="date"]:focus,
+textarea:focus {
+    border-color: #ff8c00;
+    outline: none;
+}
+.image-gallery {
+    display: flex; /* Use flexbox to arrange images side by side */
+    justify-content: space-between; /* Space between images */
+    margin: 20px 0; /* Space above and below the gallery */
+}
+
+.gallery-image {
+    width: 30%; /* Each image takes up 30% of the container width */
+    height: auto; /* Maintain the aspect ratio of images */
+    border-radius: 5px; /* Optional: Round the corners of images */
+    box-shadow: 0 4px 15px rgba(0, 0, 0, 0.2); /* Add a subtle shadow */
+}
+
+textarea {
+    height: 150px;
+    resize: none;
+}
+
+button {
+    padding: 12px 25px;
+    background-color: #ff8c00;
+    border: none;
+    border-radius: 5px;
+    cursor: pointer;
+    font-size: 18px;
+    transition: background-color 0.3s, transform 0.2s;
+    margin-top: 20px;
+    color: white;
+}
+
+button:hover {
+    background-color: #ff6f00;
+    transform: scale(1.05);
+}
+
+.services {
+    display: flex;
+    flex-wrap: wrap;
+    justify-content: space-between;
+    margin: 20px 0;
+}
+
+.service {
+    flex: 0 1 calc(30% - 10px);
+    margin: 5px;
+    background-color: rgba(255, 215, 0, 0.5);
+    border-radius: 8px;
+    padding: 15px;
+    text-align: center;
+    transition: transform 0.3s, background-color 0.3s;
+    color: #4a4a4a;
+    box-shadow: 0 4px 15px rgba(0, 0, 0, 0.2);
+}
+
+.service:hover {
+    transform: scale(1.05);
+    background-color: rgba(255, 215, 0, 0.7);
+}
+
+input[type="checkbox"] {
+    margin-right: 10px;
+}
+
+#confirmationMessage {
+    margin-top: 20px;
+    background-color: rgba(34, 34, 34, 0.9);
+    color: #fff;
+    padding: 15px;
+    border-radius: 5px;
+    display: none;
+    font-family: 'Arial', sans-serif;
+    animation: slideIn 0.5s ease forwards;
+}
+
+@keyframes gradientAnimation {
+    0% { background: linear-gradient(135deg, rgba(255, 200, 200, 0.8) 50%, rgba(200, 200, 255, 0.8) 50%); }
+    25% { background: linear-gradient(135deg, rgba(200, 200, 255, 0.8) 50%, rgba(255, 200, 255, 0.8) 50%); }
+    50% { background: linear-gradient(135deg, rgba(255, 255, 200, 0.8) 50%, rgba(200, 255, 255, 0.8) 50%); }
+    75% { background: linear-gradient(135deg, rgba(200, 255, 200, 0.8) 50%, rgba(255, 255, 200, 0.8) 50%); }
+    100% { background: linear-gradient(135deg, rgba(255, 200, 200, 0.8) 50%, rgba(200, 200, 255, 0.8) 50%); }
+}

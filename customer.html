@@ -1,0 +1,72 @@
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Customer Details</title>
+    <link rel="stylesheet" href="styles.css">
+    <style>
+        /* Adjusting textarea styles directly here */
+        textarea {
+            height: 200px; /* Increased height for textarea */
+            resize: none; /* Prevent resizing */
+        }
+        #confirmationMessage {
+            display: none;
+            margin-top: 20px;
+            border: 1px solid #ccc;
+            padding: 10px;
+            background-color: #f9f9f9;
+            color: black; /* Set text color to black */
+        }
+    </style>
+</head>
+<body class="page4">
+    <div class="container">
+        <h2>Customer Details</h2>
+        <form id="customer-form">
+            <label for="first-name">First Name</label>
+            <input type="text" id="first-name" placeholder="First Name" required>
+            
+            <label for="last-name">Last Name</label>
+            <input type="text" id="last-name" placeholder="Last Name" required>
+            
+            <label for="address">Address</label>
+            <textarea id="address" placeholder="Enter your address" required></textarea>
+            
+            <label for="service-date">Service Date</label>
+            <input type="date" id="service-date" required>
+            
+            <label for="service-time">Service Time</label>
+            <input type="time" id="service-time" required>
+            
+            <label for="mobile">Mobile No</label>
+            <input type="tel" id="mobile" placeholder="Mobile No" required>
+            
+            <h3>Payment Method</h3>
+            <label>
+                <input type="radio" name="payment" value="UPI" required> UPI
+            </label>
+            <label>
+                <input type="radio" name="payment" value="Credit/Debit Card" required> Credit/Debit Card
+            </label>
+            <label>
+                <input type="radio" name="payment" value="Net Banking" required> Net Banking
+            </label>
+            <label>
+                <input type="radio" name="payment" value="Cash on Delivery" required> Cash on Delivery
+            </label>
+
+            <input type="checkbox" id="confirm-booking" required>
+            <label for="confirm-booking">Confirm Booking</label><br>
+
+            <button type="submit">Confirm Booking</button>
+        </form>
+        <div id="confirmationMessage"></div>
+        <div id="success-message" style="display:none;">Your booking was successful!</div>
+        <div id="order-confirmation" style="display:none;">Order Confirmation:</div>
+    </div>
+    <script src="customer.js"></script>
+</body>
+</html>

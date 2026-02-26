@@ -1,0 +1,79 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Services</title>
+    <link rel="stylesheet" href="styles.css">
+</head>
+<body class="page2">
+    <div class="container">
+        <h2>Select Your Services</h2>
+        <div class="services">
+            <div class="service" data-cost="15">
+                <img src="eyebrows.jpeg" alt="Eyebrows" />
+                Eyebrows <span>$15</span>
+            </div>
+            <div class="service" data-cost="25">
+                <img src="haircuts.jpeg" alt="Haircut" />
+                Haircut <span>$25</span>
+            </div>
+            <div class="service" data-cost="50">
+                <img src="makeup.jpeg" alt="Makeup" />
+                Makeup <span>$50</span>
+            </div>
+            <div class="service" data-cost="30">
+                <img src="manicure.jpeg" alt="Manicure" />
+                Manicure <span>$30</span>
+            </div>
+            <div class="service" data-cost="30">
+                <img src="pedicure.jpeg" alt="Pedicure" />
+                Pedicure <span>$30</span>
+            </div>
+            <div class="service" data-cost="20">
+                <img src="facepack.jpeg" alt="Face Pack" />
+                Face Pack <span>$20</span>
+            </div>
+            <div class="service" data-cost="100">
+                <img src="tattoos.jpeg" alt="Tattoos" />
+                Tattoos <span>$100</span>
+            </div>
+            <div class="service" data-cost="40">
+                <img src="hairstyles.jpeg" alt="Hairstyles" />
+                Hairstyles <span>$40</span>
+            </div>
+            <div class="service" data-cost="25">
+                <img src="mehandi.jpeg" alt="Mehandi Designs" />
+                Mehandi Designs <span>$25</span>
+            </div>
+        </div>
+        <div id="total">Total: $0</div>
+        <button onclick="submitServices()">Submit</button>
+    </div>
+    <script>
+        let selectedServices = [];
+        let totalCost = 0;
+
+        document.querySelectorAll('.service').forEach(service => {
+            service.addEventListener('click', function() {
+                const cost = parseInt(this.getAttribute('data-cost'));
+                if (this.classList.contains('selected')) {
+                    this.classList.remove('selected');
+                    selectedServices = selectedServices.filter(item => item !== cost);
+                    totalCost -= cost;
+                } else {
+                    this.classList.add('selected');
+                    selectedServices.push(cost);
+                    totalCost += cost;
+                }
+                document.getElementById('total').innerText = `Total: $${totalCost}`;
+            });
+        });
+
+        function submitServices() {
+            localStorage.setItem('selectedServices', JSON.stringify(selectedServices));
+            location.href = 'summary.html';
+        }
+    </script>
+</body>
+</html>
